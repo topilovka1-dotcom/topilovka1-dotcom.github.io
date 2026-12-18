@@ -32,20 +32,21 @@ h1{font-size:30px;margin:14px 4px 2px}.hint{color:#8a7a90;font-size:13px;margin:
 <div id="cats"></div>
 <div class="bar"><input id="nm" placeholder="Додати товар…"><select id="ct"></select><button onclick="add()">＋</button></div>
 <script>
-const CATS={"🥕 Овочі та фрукти":"🥔Картопля 🧅Цибуля 🥕Морква 🧄Часник 🥬Капуста 🍅Помідори 🥒Огірки 🫑Перець 🍆Баклажан 🥦Броколі 🌽Кукурудза 🍄Печериці 🌿Зелень 🍋Лимон 🍎Яблука 🍌Банани 🍊Мандарини 🍐Груші 🍇Виноград 🍓Ягоди 🥝Ківі 🍉Кавун",
-"🥛 Молочне":"🥛Молоко 🧈Масло 🧀Сир твердий 🥣Сир кисломолочний 🍶Сметана 🥛Кефір 🍦Йогурт 🥚Яйця",
-"🥩 М'ясо і риба":"🍗Курка 🥩Свинина 🥩Яловичина 🍖Фарш 🌭Сосиски 🥓Ковбаса 🐟Риба 🦐Креветки",
-"🍞 Бакалія":"🍞Хліб 🥖Батон 🍝Макарони 🍚Рис 🌾Гречка 🥣Вівсянка 🫘Квасоля 🧂Сіль 🍬Цукор 🌻Олія 🫒Оливкова олія 🌾Борошно 🥫Томатна паста 🥫Консерви 🍯Мед ☕Кава 🍵Чай 🍫Шоколад 🍪Печиво",
-"🧴 Побутова хімія":"🧺Пральний порошок 🌸Кондиціонер для білизни 🫧Капсули для прання 💊Таблетки для посудомийки ✨Ополіскувач для посудомийки 🧂Сіль для посудомийки 🧽Засіб для посуду 🧽Губки 🚽Засіб для туалету 🪟Засіб для скла 🗑Пакети для сміття 🧻Туалетний папір 🧻Паперові рушники 🤧Серветки 🧤Рукавички 🪥Фольга",
-"🪥 Гігієна":"🪥Зубна паста 🪥Зубні щітки 🧴Шампунь 🧴Бальзам 🧼Мило 🚿Гель для душу 🌬Дезодорант ⚪Ватні диски 👂Ватні палички 🧴Крем",
-"👧 Для дітей":"🧻Вологі серветки 🍼Дитяче пюре 🧃Сік 🍦Дитячий йогурт 🍪Дитяче печиво 🧸Подарунок",
-"🐾 Інше":"🔋Батарейки 💡Лампочки 🐱Корм для кота 🐶Корм для собаки 💐Квіти"};
+const CATS={"🥕 Овочі та фрукти":"🥔 Картопля,🧅 Цибуля,🥕 Морква,🧄 Часник,🥬 Капуста,🍅 Помідори,🥒 Огірки,🫑 Перець,🍆 Баклажан,🥦 Броколі,🌽 Кукурудза,🍄 Печериці,🌿 Зелень,🍋 Лимон,🍎 Яблука,🍌 Банани,🍊 Мандарини,🍐 Груші,🍇 Виноград,🍓 Полуниця,🥝 Ківі,🍉 Кавун",
+"🥛 Молочне":"🥛 Молоко,🧈 Масло,🧀 Сир твердий,- Сир кисломолочний,- Сметана,- Кефір,- Йогурт,🥚 Яйця",
+"🥩 М'ясо і риба":"🍗 Курка,🐖 Свинина,🐄 Яловичина,- Фарш,🌭 Сосиски,- Ковбаса,🐟 Риба,🦐 Креветки",
+"🍞 Бакалія":"🍞 Хліб,🥖 Батон,🍝 Макарони,🍚 Рис,- Гречка,🥣 Вівсянка,🫘 Квасоля,🧂 Сіль,- Цукор,🌻 Соняшникова олія,🫒 Оливкова олія,- Борошно,- Томатна паста,🥫 Консерви,🍯 Мед,☕ Кава,🍵 Чай,🍫 Шоколад,🍪 Печиво",
+"🧴 Побутова хімія":"- Пральний порошок,- Кондиціонер для білизни,- Капсули для прання,- Таблетки для посудомийки,- Ополіскувач для посудомийки,- Сіль для посудомийки,- Засіб для посуду,🧽 Губки,- Засіб для туалету,- Засіб для скла,🗑️ Пакети для сміття,🧻 Туалетний папір,- Паперові рушники,- Серветки,🧤 Рукавички,- Фольга",
+"🪥 Гігієна":"- Зубна паста,🪥 Зубні щітки,🧴 Шампунь,- Бальзам для волосся,🧼 Мило,- Гель для душу,- Дезодорант,- Ватні диски,- Ватні палички,- Крем",
+"👧 Для дітей":"- Вологі серветки,- Дитяче пюре,🧃 Сік,- Дитячий йогурт,🍪 Дитяче печиво,🎁 Подарунок",
+"🐾 Інше":"🔋 Батарейки,💡 Лампочки,🐱 Корм для кота,🐶 Корм для собаки,💐 Квіти"};
+const COL=["#ff8a65","#64b5f6","#e57373","#ffb74d","#4db6ac","#ba68c8","#f06292","#90a4ae"];
 let S=JSON.parse(localStorage.getItem("pk")||"null");
-if(!S||S.v!=3){S={v:3,items:[]};for(const c in CATS)for(const m of CATS[c].matchAll(/(\p{Extended_Pictographic}\uFE0F?)([^\p{Extended_Pictographic}]+)/gu))S.items.push({e:m[1],n:m[2].trim(),c,s:0});}
+if(!S||S.v!=4){const old={};(S&&S.items||[]).forEach(i=>old[i.n]=i);S={v:4,items:[]};for(const c in CATS)for(const x of CATS[c].split(",")){const i=x.indexOf(" ");const n=x.slice(i+1);S.items.push({e:x.slice(0,i),n,c,s:old[n]?old[n].s:0});delete old[n];}Object.values(old).forEach(i=>S.items.push({e:"-",n:i.n,c:i.c,s:i.s}));}
 let del=false;const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem("pk",JSON.stringify(S));
 function toast(t){const e=$("tt");e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1300);}
-function chip(it,top){const b=document.createElement("button");b.className="chip s"+it.s+(del?" del":"");b.innerHTML="<b>"+(it.e||"🛒")+"</b>"+(top&&!del?"✓ ":"")+(del?"✕ ":"")+it.n;
+function chip(it,top){const b=document.createElement("button");b.className="chip s"+it.s+(del?" del":"");const ci=Object.keys(CATS).indexOf(it.c);b.innerHTML=(it.e&&it.e!="-"?"<b>"+it.e+"</b>":"<i style=\"display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font:700 20px/1 system-ui;font-style:normal;color:#fff;background:"+COL[(ci<0?7:ci)%8]+"\">"+it.n[0].toUpperCase()+"</i>")+(top&&!del?"✓ ":"")+(del?"✕ ":"")+it.n;
  let lp=false,h;b.addEventListener("touchstart",()=>{lp=false;h=setTimeout(()=>{lp=true;if(!del){it.s=1;save();draw();toast("⏳ "+it.n+": скоро закінчиться");if(navigator.vibrate)navigator.vibrate(30);}},450);},{passive:true});
  b.addEventListener("touchend",()=>clearTimeout(h));b.addEventListener("touchmove",()=>clearTimeout(h),{passive:true});b.oncontextmenu=e=>e.preventDefault();
  b.onclick=()=>{if(lp)return;if(del){if(confirm("Видалити «"+it.n+"»?"))S.items.splice(S.items.indexOf(it),1);}else if(it.s){it.s=0;toast("✓ Куплено: "+it.n);}else{it.s=2;toast("🛍 В список: "+it.n);}save();draw();};return b;}
@@ -53,7 +54,7 @@ function draw(){for(const[id,s]of[["red",2],["yel",1]]){const e=$(id);e.innerHTM
  const cs=$("cats");cs.innerHTML="";const cats=[...new Set(S.items.map(i=>i.c))];
  for(const c of cats){const d=document.createElement("div");d.className="cat";d.innerHTML="<h2>"+c+"</h2>";const w=document.createElement("div");w.className="chips";S.items.filter(i=>i.c==c).forEach(i=>w.appendChild(chip(i)));d.appendChild(w);cs.appendChild(d);}
  $("ct").innerHTML=cats.map(c=>"<option>"+c+"</option>").join("")+"<option>📦 Інше</option>";}
-function add(){const n=$("nm").value.trim();if(!n)return;S.items.push({e:"🛒",n,c:$("ct").value,s:2});toast("🛍 Додано: "+n);$("nm").value="";save();draw();}
+function add(){const n=$("nm").value.trim();if(!n)return;S.items.push({e:"-",n,c:$("ct").value,s:2});toast("🛍 Додано: "+n);$("nm").value="";save();draw();}
 $("nm").addEventListener("keydown",e=>{if(e.key=="Enter")add();});
 function toggleDel(){del=!del;$("db").textContent=del?"✅ Готово":"✏️ Видалити";draw();}
 function share(){const r=S.items.filter(i=>i.s==2).map(i=>"• "+i.n),y=S.items.filter(i=>i.s==1).map(i=>"⏳ "+i.n);

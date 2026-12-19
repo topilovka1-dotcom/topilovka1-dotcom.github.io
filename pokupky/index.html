@@ -22,10 +22,12 @@ h1{font-size:30px;margin:14px 4px 2px}.hint{color:#8a7a90;font-size:13px;margin:
 .bar input,.bar select{font-size:16px;border:1px solid #e0d0e4;border-radius:14px;padding:10px;min-width:0;background:#fff}
 .bar input{flex:1}.bar button{font-size:18px;border:0;border-radius:14px;padding:10px 14px;background:linear-gradient(135deg,#ff6b8b,#ff9a5a);color:#fff}
 .top{display:flex;gap:8px;margin:0 0 6px}.top button{flex:1;border:0;border-radius:14px;padding:10px;background:#fff;font-size:15px;box-shadow:0 3px 10px #0000000f}
+.tabs{display:flex;gap:8px;margin:0 0 12px;position:sticky;top:env(safe-area-inset-top);z-index:5}.tabs button{flex:1;border:0;border-radius:18px;padding:13px 6px;font-size:17px;font-weight:600;background:#fff;color:#6a4a70;box-shadow:0 3px 10px #0000001a}.tabs button.on{background:linear-gradient(135deg,#ff6b8b,#ff9a5a);color:#fff}.tabs i{font-style:normal;font-size:14px;background:#ef5350;color:#fff;border-radius:11px;padding:1px 8px;margin-left:6px}.tabs .on i{background:#fff;color:#d8405f}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#2a2230;color:#fff;padding:8px 14px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .2s;z-index:9}
 </style></head><body>
 <h1>🛒 Покупки</h1>
 <p class="hint">Натисни на товар, і він одразу в «Купити». Затисни, і він піде в «Скоро закінчиться». Купила? Натисни на нього вгорі ✓</p><div class="toast" id="tt"></div>
+<div class="tabs"><button id="t0" onclick="tab(0)"></button><button id="t1" onclick="tab(1)"></button></div>
 <div class="buy"><h2>🛍 Купити</h2><div class="chips" id="red"></div></div>
 <div class="buy"><h2>⏳ Скоро закінчиться</h2><div class="chips" id="yel"></div></div>
 <div class="top"><button onclick="share()">📤 Надіслати список</button><button onclick="toggleDel()" id="db">✏️ Видалити</button></div>
@@ -86,6 +88,10 @@ const svg=n=>`<svg width="46" height="46" viewBox="0 0 48 48">${IC[n]}</svg>`;
 const COL=["#ff8a65","#64b5f6","#e57373","#ffb74d","#4db6ac","#ba68c8","#f06292","#90a4ae"];
 let S=JSON.parse(localStorage.getItem("pk")||"null");
 if(!S||S.v!=4){const old={};(S&&S.items||[]).forEach(i=>old[i.n]=i);S={v:4,items:[]};for(const c in CATS)for(const x of CATS[c].split(",")){const i=x.indexOf(" ");const n=x.slice(i+1);S.items.push({e:x.slice(0,i),n,c,s:old[n]?old[n].s:0});delete old[n];}Object.values(old).forEach(i=>S.items.push({e:"-",n:i.n,c:i.c,s:i.s}));}
+const TN=["🥕 Продукти","🧴 Хімія"],HC=["🧴 Побутова хімія","🪥 Гігієна"],HN=["Вологі серветки","Батарейки","Лампочки"];
+const sec=i=>i.z!=null?i.z:+(HC.includes(i.c)||HN.includes(i.n));
+let T=S.t||0;const mine=()=>S.items.filter(i=>sec(i)==T);
+function tab(n){T=S.t=n;save();draw();}
 let del=false;const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem("pk",JSON.stringify(S));
 function toast(t){const e=$("tt");e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1300);}
@@ -93,14 +99,15 @@ function chip(it,top){const b=document.createElement("button");b.className="chip
  let lp=false,h;b.addEventListener("touchstart",()=>{lp=false;h=setTimeout(()=>{lp=true;if(!del){it.s=1;save();draw();toast("⏳ "+it.n+": скоро закінчиться");if(navigator.vibrate)navigator.vibrate(30);}},450);},{passive:true});
  b.addEventListener("touchend",()=>clearTimeout(h));b.addEventListener("touchmove",()=>clearTimeout(h),{passive:true});b.oncontextmenu=e=>e.preventDefault();
  b.onclick=()=>{if(lp)return;if(del){if(confirm("Видалити «"+it.n+"»?"))S.items.splice(S.items.indexOf(it),1);}else if(it.s){it.s=0;toast("✓ Куплено: "+it.n);}else{it.s=2;toast("🛍 В список: "+it.n);}save();draw();};return b;}
-function draw(){for(const[id,s]of[["red",2],["yel",1]]){const e=$(id);e.innerHTML="";const l=S.items.filter(i=>i.s==s);if(!l.length)e.innerHTML='<div class="empty">порожньо 👍</div>';l.forEach(i=>e.appendChild(chip(i,1)));}
- const cs=$("cats");cs.innerHTML="";const cats=[...new Set(S.items.map(i=>i.c))];
- for(const c of cats){const d=document.createElement("div");d.className="cat";d.innerHTML="<h2>"+c+"</h2>";const w=document.createElement("div");w.className="chips";S.items.filter(i=>i.c==c).forEach(i=>w.appendChild(chip(i)));d.appendChild(w);cs.appendChild(d);}
- $("ct").innerHTML=cats.map(c=>"<option>"+c+"</option>").join("")+"<option>📦 Інше</option>";}
-function add(){const n=$("nm").value.trim();if(!n)return;S.items.push({e:"-",n,c:$("ct").value,s:2});toast("🛍 Додано: "+n);$("nm").value="";save();draw();}
+function draw(){for(const n of[0,1]){const k=S.items.filter(i=>i.s==2&&sec(i)==n).length,b=$("t"+n);b.className=n==T?"on":"";b.innerHTML=TN[n]+(k?"<i>"+k+"</i>":"");}
+ for(const[id,s]of[["red",2],["yel",1]]){const e=$(id);e.innerHTML="";const l=mine().filter(i=>i.s==s);if(!l.length)e.innerHTML='<div class="empty">порожньо 👍</div>';l.forEach(i=>e.appendChild(chip(i,1)));}
+ const cs=$("cats");cs.innerHTML="";const cats=[...new Set(mine().map(i=>i.c))];
+ for(const c of cats){const d=document.createElement("div");d.className="cat";d.innerHTML="<h2>"+c+"</h2>";const w=document.createElement("div");w.className="chips";mine().filter(i=>i.c==c).forEach(i=>w.appendChild(chip(i)));d.appendChild(w);cs.appendChild(d);}
+ $("ct").innerHTML=cats.filter(c=>c!="📦 Інше").map(c=>"<option>"+c+"</option>").join("")+"<option>📦 Інше</option>";}
+function add(){const n=$("nm").value.trim();if(!n)return;S.items.push({e:"-",n,c:$("ct").value,s:2,z:T});toast("🛍 Додано: "+n);$("nm").value="";save();draw();}
 $("nm").addEventListener("keydown",e=>{if(e.key=="Enter")add();});
 function toggleDel(){del=!del;$("db").textContent=del?"✅ Готово":"✏️ Видалити";draw();}
-function share(){const r=S.items.filter(i=>i.s==2).map(i=>"• "+i.n),y=S.items.filter(i=>i.s==1).map(i=>"⏳ "+i.n);
- const t="🛒 Купити:\n"+(r.concat(y).join("\n")||"все є 👍");if(navigator.share)navigator.share({text:t});else{navigator.clipboard.writeText(t);alert("Скопійовано");}}
+function share(){const r=mine().filter(i=>i.s==2).map(i=>"• "+i.n),y=mine().filter(i=>i.s==1).map(i=>"⏳ "+i.n);
+ const t=TN[T]+", купити:\n"+(r.concat(y).join("\n")||"все є 👍");if(navigator.share)navigator.share({text:t});else{navigator.clipboard.writeText(t);alert("Скопійовано");}}
 draw();
 </script></body></html>

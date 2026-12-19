@@ -40,13 +40,56 @@ const CATS={"🥕 Овочі та фрукти":"🥔 Картопля,🧅 Ци
 "🪥 Гігієна":"- Зубна паста,🪥 Зубні щітки,🧴 Шампунь,- Бальзам для волосся,🧼 Мило,- Гель для душу,- Дезодорант,- Ватні диски,- Ватні палички,- Крем",
 "👧 Для дітей":"- Вологі серветки,- Дитяче пюре,🧃 Сік,- Дитячий йогурт,🍪 Дитяче печиво,🎁 Подарунок",
 "🐾 Інше":"🔋 Батарейки,💡 Лампочки,🐱 Корм для кота,🐶 Корм для собаки,💐 Квіти"};
+const O='stroke="#4a3b52" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
+const tx=(t,x,y,z,c="#fff")=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" font-family="system-ui" fill="${c}">${t}</text>`;
+const R=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${O}/>`;
+const P=(d,c)=>`<path d="${d}" fill="${c}" ${O}/>`;
+const C=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${O}/>`;
+const E=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${O}/>`;
+const bag=(c,l)=>P("M13 9h22l3 34H10Z",c)+P("M13 9l2-4h18l2 4Z","#fff")+l;
+const cup=(c,lid,l)=>P("M11 14h26l-4 29H15Z",c)+R(9,9,30,6,2,lid)+l;
+const IC={
+"Сир кисломолочний":R(6,15,36,24,3,"#fff")+R(6,22,36,11,0,"#4d9de0")+tx("СИР",24,31,9)+P("M6 15l5-5h26l5 5Z","#dcecff"),
+"Сметана":cup("#fff","#4d9de0",P("M12.500 24h23l-1.500 10h-20Z","#4d9de0")+tx("20%",24,32,8)),
+"Кефір":P("M14 17L24 8l10 9v26H14Z","#fff")+R(19,4,10,6,1,"#43b581")+P("M14 23h20v12H14Z","#43b581")+tx("КЕФІР",24,31.500,6),
+"Йогурт":cup("#ffd3e0","#f5f5f5",C(21,27,5,"#ef4b6c")+P("M21 22q2-4 6-3","none")+C(29,32,3.500,"#5c6bc0")),
+"Фарш":P("M5 27h38l-4 13H9Z","#fff")+P("M8 27q-1-8 6-8 2-7 9-5 8-3 10 4 8 1 7 9Z","#e5736b")+`<path d="M14 24q3-4 6 0t6 0 6 0M18 19q3-3 6 0t6 0" fill="none" stroke="#b8433f" stroke-width="2" stroke-linecap="round"/>`,
+"Ковбаса":`<g transform="rotate(-32 24 24)">`+R(3,16,35,16,8,"#c4453f")+E(37,24,5,8,"#f2a09a")+C(36,21,1,"#fff")+C(38,25,1,"#fff")+P("M3 24l-3-3v6Z","#e8c07a")+`<path d="M11 17v14M19 17v14M27 17v14" stroke="#8f2a27" stroke-width="1.4"/></g>`,
+"Гречка":bag("#a9713f",E(24,27,9,8,"#f3dfc0")+[[20,25],[25,23],[28,27],[23,30],[19,29]].map(a=>P(`M${a[0]} ${a[1]-2}l2 3.500h-4Z`,"#7a4a22")).join("")),
+"Цукор":bag("#fff",P("M12 20h24l1 14H11Z","#4d9de0")+tx("ЦУКОР",24,29.500,6.600)),
+"Борошно":bag("#fbf3df",`<path d="M24 37V20" stroke="#c78a2c" stroke-width="2"/>`+[20,25,30].map(y=>E(20,y,2,3.400,"#eeb54a")+E(28,y,2,3.400,"#eeb54a")).join("")+E(24,17,2,3.500,"#eeb54a")),
+"Томатна паста":R(11,14,26,29,3,"#d93a34")+R(9,7,30,8,2,"#e8c04a")+C(24,29,8,"#ff6a55")+P("M24 23l-4-3h8Z","#4caf50"),
+"Пральний порошок":R(8,9,32,35,2,"#3f7fe0")+P("M8 9l5-5h22l5 5Z","#8fb8f5")+C(24,25,10,"#fff")+`<path d="M17 25q3.500-4 7 0t7 0" fill="none" stroke="#3f7fe0" stroke-width="2.500"/>`+tx("ПОРОШОК",24,41,5.500),
+"Кондиціонер для білизни":P("M14 18q0-5 6-5h8q7 0 7 7v20q0 4-4 4H17q-4 0-4-4Z","#c9a5f0")+R(19,4,10,9,2,"#7e57c2")+C(24,30,2.500,"#ffd54f")+[[24,24],[30,29],[27.500,35],[20.500,35],[18,29]].map(a=>C(a[0],a[1],3,"#fff")).join(""),
+"Капсули для прання":[[15,16],[33,16],[24,33]].map(a=>R(a[0]-10,a[1]-9,20,18,7,"#d8ecff")+P(`M${a[0]-6} ${a[1]}a6 6 0 0 1 12 0Z`,"#ff8a3d")+P(`M${a[0]-6} ${a[1]}a6 6 0 0 0 12 0Z`,"#3f7fe0")).join(""),
+"Таблетки для посудомийки":P("M8 18l16-8 16 8-16 8Z","#fff")+P("M8 18v9l16 8v-9Z","#5aa9f0")+P("M40 18v9l-16 8v-9Z","#2f78cc")+E(24,18,6,3,"#ef4b4b"),
+"Ополіскувач для посудомийки":P("M15 19l4-6h10l4 6v22q0 3-3 3H18q-3 0-3-3Z","#7cc9f5")+R(20,4,8,9,2,"#2465b0")+P("M19 26h10l-1.500 8q-3.500 3-7 0Z","#fff")+P("M37 8l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z","#ffe27a"),
+"Сіль для посудомийки":R(9,8,30,36,3,"#fff")+P("M9 8h30v10H9Z","#2f78cc")+tx("СІЛЬ",24,16,7.500)+[[18,27],[27,25],[22,34],[31,34]].map(a=>`<g transform="rotate(20 ${a[0]} ${a[1]})">`+R(a[0]-3,a[1]-3,6,6,1,"#d8ecff")+"</g>").join(""),
+"Засіб для посуду":P("M15 20q0-6 6-6h6q6 0 6 6v20q0 4-4 4H19q-4 0-4-4Z","#8bd45a")+R(21,8,6,6,1,"#fff")+P("M21 8V4h10v3h-4v1Z","#f5a623")+E(24,31,6,6,"#fff59d")+`<path d="M20 31h8M24 27v8M21.200 28.200l5.600 5.600" stroke="#f5a623" stroke-width="1.200"/>`,
+"Засіб для туалету":P("M14 44V23l5-6q3-4 10-9l5 5-5 6 4 5v20Z","#2f78cc")+P("M29 8l3-4 6 5-4 4Z","#ef4b4b")+R(18,26,11,13,2,"#fff")+P("M20 29h7v3q0 4-3.500 4T20 32Z","#9ed2ff"),
+"Засіб для скла":P("M16 44V26l5-7h6l5 7v18Z","#9fdcf7")+P("M19 19v-5h-6V7h17l5 4-4 1 1 5h-3l-2 2Z","#ef6c4b")+R(19,29,10,9,1,"#fff")+`<path d="M9 7L4 4M9 10H3M9 13l-5 3" ${O}/>`,
+"Паперові рушники":P("M12 10h20v32H12Z","#fff")+E(22,10,10,4.500,"#f3f3f3")+E(22,10,3.500,1.600,"#b98b5e")+P("M32 10q8 1 8 5v26l-8 1Z","#eaf3ff")+`<path d="M12 21h20M12 32h20" stroke="#9ec5ee" stroke-width="1.500" stroke-dasharray="2 2"/>`,
+"Серветки":P("M7 22h34v20H7Z","#ffb3c7")+P("M13 22l4-13 6 5 6-8 5 16Z","#fff")+E(24,22,12,2.500,"#e0819c")+tx("♥",24,37,11),
+"Фольга":R(5,24,38,14,2,"#5c7fa8")+P("M8 24q0-8 6-8h28v8Z","#d9e1e8")+`<path d="M15 20h8M27 19h9" stroke="#fff" stroke-width="2"/>`+tx("ФОЛЬГА",24,33.500,6.500),
+"Зубна паста":`<g transform="rotate(-25 24 24)">`+P("M4 15h3l27 5v9L7 34H4Z","#fff")+P("M9 20.500l20 2.500v4L9 29Z","#3fb6d9")+R(34,20,7,9,1.500,"#ef4b4b")+"</g>"+`<path d="M41 8q3 3 0 6" stroke="#3fb6d9" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+"Бальзам для волосся":P("M14 12h20l-2 26H16Z","#f7a8c4")+R(16,38,16,6,1.500,"#b0487a")+R(13,8,22,4,1,"#e07aa4")+`<path d="M20 18q5 4 0 8t0 8M26 18q5 4 0 8t0 8" stroke="#fff" stroke-width="2" fill="none"/>`,
+"Гель для душу":R(14,15,20,29,5,"#4dd0b1")+P("M18 15q0-5 6-5t6 5Z","#fff")+`<path d="M24 10V5h9" ${O} fill="none"/>`+C(21,31,4,"#e6fff8")+C(28,27,3,"#e6fff8")+C(28,35,2.500,"#e6fff8"),
+"Дезодорант":R(15,18,18,26,3,"#5c6bc0")+P("M16 18q0-12 8-12t8 12Z","#e8eaf6")+R(18,25,12,10,1,"#fff")+tx("DEO",24,32.500,6,"#5c6bc0"),
+"Ватні диски":E(24,36,15,5,"#fff")+E(24,31,15,5,"#fff")+E(24,26,15,5,"#fff")+E(24,21,15,5,"#fff")+E(24,16,15,5.500,"#fff")+`<ellipse cx="24" cy="16" rx="9" ry="3" fill="none" stroke="#c9b8d0" stroke-dasharray="1.500 2"/>`,
+"Ватні палички":[-24,-8,8,24].map(a=>`<g transform="rotate(${a} 24 40)"><path d="M24 12v24" stroke="#5aa9f0" stroke-width="2.200"/>`+E(24,10,3,5,"#fff")+"</g>").join("")+P("M12 29h24l-2 15H14Z","#bfe3ff"),
+"Крем":P("M7 23h34v14q0 5-5 5H12q-5 0-5-5Z","#ffe0ec")+R(6,15,36,9,2,"#e58fb0")+tx("CREAM",24,36,7.500,"#b0487a"),
+"Вологі серветки":R(4,16,40,26,5,"#8fd6f5")+R(13,20,22,12,4,"#fff")+P("M17 26q-1-9 4-14 3 4 6 0 5 6 4 14Z","#f7fcff")+`<path d="M11 35q0-2 1.500-4 1.500 2 1.500 4a1.500 1.500 0 0 1-3 0M34 37q0-2 1.500-4 1.500 2 1.500 4a1.500 1.500 0 0 1-3 0" fill="#2f78cc"/>`,
+"Дитяче пюре":R(11,14,26,30,5,"#ffb74d")+R(12,6,24,8,2,"#66bb6a")+R(11,22,26,15,0,"#fff")+P("M24 25q-7-2-6 5 2 6 6 4 4 2 6-4 1-7-6-5Z","#ef5350")+P("M24 25q0-3 3-3","none"),
+"Дитячий йогурт":P("M17 14h14l3 7v20q0 3-3 3H17q-3 0-3-3V21Z","#ffe08a")+R(17,8,14,6,2,"#ef6c9c")+C(24,30,7.500,"#fff")+`<circle cx="21.500" cy="29" r="1.200" fill="#4a3b52"/><circle cx="26.500" cy="29" r="1.200" fill="#4a3b52"/><path d="M21 32q3 3 6 0" ${O} fill="none"/>`
+};
+const svg=n=>`<svg width="46" height="46" viewBox="0 0 48 48">${IC[n]}</svg>`;
 const COL=["#ff8a65","#64b5f6","#e57373","#ffb74d","#4db6ac","#ba68c8","#f06292","#90a4ae"];
 let S=JSON.parse(localStorage.getItem("pk")||"null");
 if(!S||S.v!=4){const old={};(S&&S.items||[]).forEach(i=>old[i.n]=i);S={v:4,items:[]};for(const c in CATS)for(const x of CATS[c].split(",")){const i=x.indexOf(" ");const n=x.slice(i+1);S.items.push({e:x.slice(0,i),n,c,s:old[n]?old[n].s:0});delete old[n];}Object.values(old).forEach(i=>S.items.push({e:"-",n:i.n,c:i.c,s:i.s}));}
 let del=false;const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem("pk",JSON.stringify(S));
 function toast(t){const e=$("tt");e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1300);}
-function chip(it,top){const b=document.createElement("button");b.className="chip s"+it.s+(del?" del":"");const ci=Object.keys(CATS).indexOf(it.c);b.innerHTML=(it.e&&it.e!="-"?"<b>"+it.e+"</b>":"<i style=\"display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font:700 20px/1 system-ui;font-style:normal;color:#fff;background:"+COL[(ci<0?7:ci)%8]+"\">"+it.n[0].toUpperCase()+"</i>")+(top&&!del?"✓ ":"")+(del?"✕ ":"")+it.n;
+function chip(it,top){const b=document.createElement("button");b.className="chip s"+it.s+(del?" del":"");const ci=Object.keys(CATS).indexOf(it.c);b.innerHTML=(IC[it.n]?svg(it.n):it.e&&it.e!="-"?"<b>"+it.e+"</b>":"<i style=\"display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font:700 20px/1 system-ui;font-style:normal;color:#fff;background:"+COL[(ci<0?7:ci)%8]+"\">"+it.n[0].toUpperCase()+"</i>")+(top&&!del?"✓ ":"")+(del?"✕ ":"")+it.n;
  let lp=false,h;b.addEventListener("touchstart",()=>{lp=false;h=setTimeout(()=>{lp=true;if(!del){it.s=1;save();draw();toast("⏳ "+it.n+": скоро закінчиться");if(navigator.vibrate)navigator.vibrate(30);}},450);},{passive:true});
  b.addEventListener("touchend",()=>clearTimeout(h));b.addEventListener("touchmove",()=>clearTimeout(h),{passive:true});b.oncontextmenu=e=>e.preventDefault();
  b.onclick=()=>{if(lp)return;if(del){if(confirm("Видалити «"+it.n+"»?"))S.items.splice(S.items.indexOf(it),1);}else if(it.s){it.s=0;toast("✓ Куплено: "+it.n);}else{it.s=2;toast("🛍 В список: "+it.n);}save();draw();};return b;}
